@@ -22,6 +22,24 @@ Projects are registered once in [`projects.js`](./projects.js). The homepage, 3D
        projectType: 'Project type',
        software: ['Application one', 'Application two'],
        skills: ['Skill one', 'Skill two'],
+       sections: [
+           {
+               title: 'Environment',
+               description: '',
+               images: [
+                   {
+                       src: 'assets/images/my-project-environment-1.png',
+                       caption: 'Environment overview'
+                   },
+                   'assets/images/my-project-environment-2.png'
+               ]
+           },
+           {
+               title: 'Technical Breakdown',
+               description: 'Optional section description.',
+               images: ['assets/images/my-project-breakdown.mp4']
+           }
+       ],
        galleryTitle: 'Production',
        images: [
            'assets/images/my-project-detail-1.png',
@@ -38,6 +56,8 @@ Projects are registered once in [`projects.js`](./projects.js). The homepage, 3D
 
 The project will then appear automatically on the homepage and its matching art page. Homepage category filters use the main category; art page filters use the subcategory. The detail page uses `id`, `title`, `date`, `description`, and `images`.
 
+Add a `sections` array to give the detail page multiple titled galleries. Each section can have a `title`, optional `description`, and an `images` array containing supported image or video paths. Media entries can be strings or objects with a `src` and optional `caption`, for example `{ src: 'assets/images/modeling.png', caption: 'Wireframe & Topology' }`. Captions display above their media, and string and object entries can be mixed in either the section `images` array or legacy project `images` array. Sections render in array order; add, remove, rename, or reorder them in `projects.js`. A non-empty `sections` array replaces the legacy `galleryTitle`/`images` gallery. If it is omitted or empty, those legacy fields continue to render as one gallery.
+
 ## Project detail fields
 
 The shared `project.html` page reads these optional fields from each project entry:
@@ -47,6 +67,7 @@ The shared `project.html` page reads these optional fields from each project ent
 - `role` and `projectType`: text values; empty values display as an em dash.
 - `software` and `skills`: arrays of strings; empty arrays display as an em dash.
 - `galleryTitle`: optional heading above the image gallery.
+- `sections`: optional ordered array of gallery sections, each with a `title`, optional `description`, and media `images`. Empty descriptions and galleries are omitted.
 - `date`: keep the source date in `YYYY.MM` or `YYYY.MM.DD` format. It is formatted for display without changing the stored value.
 - `description` and `images`: displayed as the overview and responsive image gallery.
 

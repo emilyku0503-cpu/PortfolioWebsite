@@ -640,7 +640,7 @@ img {
 }
 
 .project-overview[hidden],
-.project-production[hidden] {
+.project-galleries[hidden] {
   display: none;
 }
 
@@ -662,6 +662,19 @@ img {
   margin: 0 auto;
 }
 
+.project-gallery-item {
+  min-width: 0;
+}
+
+.project-image-caption {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  font-weight: 500;
+  text-align: left;
+}
+
 .project-image {
   display: block;
   width: 100%;
@@ -675,8 +688,16 @@ img {
   margin-top: 72px;
 }
 
-.project-production h2[hidden] {
+.project-production[hidden] {
   display: none;
+}
+
+.project-section-description {
+  max-width: 860px;
+  margin: -2px 0 22px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 

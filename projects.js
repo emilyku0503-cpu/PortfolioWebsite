@@ -4,6 +4,84 @@
 // 2D Art: "illustration", "uiux", "animation", or "etc"
 window.portfolioProjects = [
     {
+        id: 'The Odyssey : Return to Ithaca',
+        title: 'The Odyssey : Return to Ithaca',
+        subtitle: 'Capstone Project',
+        date: '2025.12',
+        category: ['2d-art', '3d-art'],
+        subcategory: ['environment', 'modeling', 'illustration'],
+        description: 'The Odyssey: Return to Ithaca is a third-person 3D platformer inspired by Greek mythology, following Odysseus on his journey home. Developed as a team-based capstone project, the game features stylized low-poly environments, platforming challenges, and narrative-driven exploration. My contributions include environment design, 3D modeling, texturing, character rigging, 2D illustration, UI/UX design, and real-time implementation in Unity. Throughout the project, I focused on creating a cohesive visual identity while ensuring that artistic elements support gameplay mechanics and player progression.',
+        thumbnail: 'assets/images/ODT.png',
+        heroImage: 'assets/images/ODT.png',
+        role: '3D Artist, 2D Artist',
+        projectType: 'Team-based Capstone Project',
+        software: ['blender, unity, procreate, figma'],
+        skills: ['3D Modeling', 'Environment Design', 'Texturing', 'Lighting', 'Animation', 'Game Implementation', '2D Illustration', 'UI/UX Design'],
+        sections: [
+            {
+                title: 'Gameplay Screens',
+                description: 'Designed the environments for Wrecked Ship and Lotus Island based on each level’s traversal principles.',
+                images: [
+                    'assets/images/OD1.png',
+                    'assets/images/OD3.png',
+                    'assets/images/OD4.png',
+                    'assets/images/OD6.png'
+                ]
+            },
+            {
+                title: 'Modeling',
+                description: '',
+                images: [
+                    {
+                        src: 'assets/images/c0.png',
+                        caption: 'Character Modeling'
+                    },
+                    {
+                        src: 'assets/images/c1.png',
+                        caption: 'Texturing & Shading'
+                    },
+                    {
+                        src: 'assets/images/c2.png',
+                        caption: 'Rigging'
+                    },
+                    {
+                        src: 'assets/images/c4.png',
+                        caption: 'Weight Painting'
+                    },
+                    {
+                        src: 'assets/images/c5.png',
+                        caption: 'Animation'
+                    },
+                ]
+            },
+            {
+                title: '2D Art & Animation',
+                description: 'Illustrated the world map and brought it to life through animated visual effects.',
+                images: [
+                    'assets/images/mapanim.mp4',
+                ]
+            },
+            {
+                title: '3D Modeling',
+                description: 'Modeled platform assets, interactive items, and various environmental props, maintaining a consistent low-poly art style throughout the game.',
+                images: [
+                    {
+                        src: 'assets/images/OD5.png',
+                        caption: 'Wrecked Ship Environment'
+                    },
+                    {
+                        src: 'assets/images/model1.png',
+                        caption: 'Shark Enemy Model'
+                    },
+                    {
+                        src: 'assets/images/model2.png',
+                        caption: 'Coconut Health Item Model'
+                    },
+                ]
+            },
+        ]
+    },
+    {
         id: 'cafe',
         title: '3D Isometric Cafe',
         subtitle: 'Stylized Environment Art',
@@ -100,14 +178,26 @@ window.portfolioProjects = [
         heroImage: 'assets/images/mrj2.jpg',
         role: '2d animator',
         projectType: 'personal project',
-        software: ['procreate','procreate dream'],
+        software: ['procreate', 'procreate dream'],
         skills: ['2d illustration', '2d animation'],
-        galleryTitle: 'Production',
+        galleryTitle: 'Artwork',
         images: [
-            'assets/images/mrj1.png',
-            'assets/images/mrjanim1.mp4',
-            'assets/images/mrjanim2.mp4',
-            'assets/images/mrjanim3.mp4'
+            {
+                src: 'assets/images/mrj1.png',
+                caption: 'Character Concept Art'
+            },
+            {
+                src: 'assets/images/mrjanim2.mp4',
+                caption: 'Sports Action Animation'
+            },
+            {
+                src: 'assets/images/mrjanim3.mp4',
+                caption: 'Walk Cycle Animation'
+            },
+            {
+                src: 'assets/images/mrjanim1.mp4',
+                caption: 'Final Animation'
+            },
         ]
     },
     {
@@ -125,12 +215,24 @@ window.portfolioProjects = [
         software: ['procreate'],
         skills: ['2d illustration'],
         galleryTitle: 'Production',
-        images: [
-            'assets/images/lt1.png',
-            'assets/images/lt2.png',
-            'assets/images/lt3.png',
-            'assets/images/lt4.png'
-        ]
+         images: [
+                    {
+                        src: 'assets/images/lt1.png',
+                        caption: 'Commet Express'
+                    },
+                    {
+                        src: 'assets/images/lt2.png',
+                        caption: 'Sweet Dream'
+                    },
+                     {
+                        src: 'assets/images/lt3.png',
+                        caption: 'Flume Ride'
+                    },
+                                        {
+                        src: 'assets/images/lt4.png',
+                        caption: "Pharaoh's Fury"
+                    },
+                ]
     }
 
 
@@ -152,6 +254,30 @@ Example entry to copy into portfolioProjects when adding a project:
     projectType: '',
     software: ['Application name'],
     skills: ['Skill name'],
+    sections: [
+        {
+            title: 'Environment',
+            description: '',
+            images: [
+                {
+                    src: 'assets/images/environment-detail-1.png',
+                    caption: 'Environment overview'
+                },
+                'assets/images/environment-detail-2.png'
+            ]
+        },
+        {
+            title: 'Modeling',
+            description: 'Optional section description.',
+            images: [
+                {
+                    src: 'assets/images/modeling-detail-1.png',
+                    caption: 'Wireframe & Topology'
+                },
+                'assets/images/modeling-detail-2.png'
+            ]
+        }
+    ],
     galleryTitle: 'Production',
     images: [
         'assets/images/project-detail-1.png',
@@ -163,9 +289,11 @@ for 3D projects; use category "2d-art" with "illustration", "uiux", "animation",
 or "etc"
 for 2D projects. Keep IDs unique and make sure each referenced file exists.
 Optional project-detail fields are subtitle, heroImage, role, projectType,
-software, skills, and galleryTitle. When heroImage is empty or omitted, the
-thumbnail is used. Software and skills accept arrays of strings. Empty metadata
-values display as an em dash; other empty optional values are not displayed.
-The date accepts YYYY.MM or YYYY.MM.DD and is formatted for display without
-changing the source value.
+software, skills, sections, and galleryTitle. When heroImage is empty or
+omitted, the thumbnail is used. Software and skills accept arrays of strings.
+Empty metadata values display as an em dash; other empty optional values are not
+displayed. The date accepts YYYY.MM or YYYY.MM.DD and is formatted for display
+without changing the source value. A non-empty sections array takes precedence
+over galleryTitle and images; leave sections empty or omit it to use the legacy
+single-gallery fields.
 */

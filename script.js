@@ -1,5 +1,12 @@
 const projects = window.portfolioProjects;
 
+const normalizeProjectValues = (value) => {
+    const values = Array.isArray(value) ? value : [value];
+    return values
+        .filter((entry) => typeof entry === 'string' && entry.trim())
+        .map((entry) => entry.trim().toLowerCase());
+};
+
 const createProjectMedia = (src, className, label) => {
     const extension = new URL(src, window.location.href).pathname.split('.').pop().toLowerCase();
     const isVideo = ['mp4', 'webm'].includes(extension);
@@ -21,13 +28,86 @@ const createProjectMedia = (src, className, label) => {
     return media;
 };
 
+const renderProjectSections = (project, container) => {
+    const sections = Array.isArray(project.sections) && project.sections.length > 0
+        ? project.sections
+        : [{ title: project.galleryTitle, images: project.images }];
+
+    sections.forEach((section, sectionIndex) => {
+        const mediaItems = Array.isArray(section.images) ? section.images : [];
+        const sectionDescription = typeof section.description === 'string'
+            ? section.description.trim()
+            : '';
+        const sectionTitle = typeof section.title === 'string' ? section.title.trim() : '';
+
+        if (!sectionTitle && !sectionDescription && mediaItems.length === 0) {
+            return;
+        }
+
+        const production = document.createElement('section');
+        production.className = 'project-production';
+        production.setAttribute('aria-label', sectionTitle || `Project section ${sectionIndex + 1}`);
+
+        if (sectionTitle) {
+            const heading = document.createElement('h2');
+            heading.className = 'project-section-title';
+            heading.textContent = sectionTitle;
+            production.append(heading);
+        }
+
+        if (sectionDescription) {
+            const description = document.createElement('p');
+            description.className = 'project-section-description';
+            description.textContent = sectionDescription;
+            production.append(description);
+        }
+
+        if (mediaItems.length > 0) {
+            const gallery = document.createElement('div');
+            gallery.className = 'project-gallery';
+            gallery.setAttribute('aria-label', `${sectionTitle || 'Project'} gallery`);
+
+            mediaItems.forEach((mediaEntry, mediaIndex) => {
+                const mediaSrc = typeof mediaEntry === 'string' ? mediaEntry : mediaEntry?.src;
+                if (typeof mediaSrc !== 'string' || !mediaSrc.trim()) {
+                    return;
+                }
+
+                const captionText = typeof mediaEntry === 'object' && mediaEntry !== null &&
+                    typeof mediaEntry.caption === 'string'
+                    ? mediaEntry.caption.trim()
+                    : '';
+                const mediaType = /\.(mp4|webm)(?:[?#].*)?$/i.test(mediaSrc) ? 'video' : 'image';
+                const media = createProjectMedia(
+                    mediaSrc,
+                    'project-image',
+                    `${project.title} ${mediaType} ${mediaIndex + 1}`
+                );
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'project-gallery-item';
+                if (captionText) {
+                    const caption = document.createElement('p');
+                    caption.className = 'project-image-caption';
+                    caption.textContent = captionText;
+                    galleryItem.append(caption);
+                }
+                galleryItem.append(media);
+                gallery.append(galleryItem);
+            });
+            production.append(gallery);
+        }
+
+        container.append(production);
+    });
+};
+
 const createProjectCard = (project, gridType) => {
     const card = document.createElement('article');
     card.className = 'project-card';
-    card.dataset.category = project.category;
+    card.dataset.categories = JSON.stringify(normalizeProjectValues(project.category));
 
     if (gridType !== 'all') {
-        card.dataset.subcategory = project.subcategory;
+        card.dataset.subcategories = JSON.stringify(normalizeProjectValues(project.subcategory));
     }
 
     const link = document.createElement('a');
@@ -60,7 +140,7 @@ const createProjectCard = (project, gridType) => {
 document.querySelectorAll('[data-project-grid]').forEach((grid) => {
     const gridType = grid.dataset.projectGrid;
     const matchingProjects = projects.filter((project) =>
-        gridType === 'all' || project.category === gridType
+        gridType === 'all' || normalizeProjectValues(project.category).includes(gridType)
     );
 
     matchingProjects.forEach((project) => {
@@ -75,7 +155,7 @@ document.querySelectorAll('[data-project-grid]').forEach((grid) => {
 });
 
 const filterButtons = document.querySelectorAll('.page-home [data-filter]');
-const projectCards = document.querySelectorAll('.page-home .project-card[data-category]');
+const projectCards = document.querySelectorAll('.page-home .project-card[data-categories]');
 
 const setProjectFilter = (category) => {
     filterButtons.forEach((button) => {
@@ -85,7 +165,8 @@ const setProjectFilter = (category) => {
     });
 
     projectCards.forEach((card) => {
-        card.hidden = category !== 'all' && card.dataset.category !== category;
+        const categories = JSON.parse(card.dataset.categories);
+        card.hidden = category !== 'all' && !categories.includes(category);
     });
 };
 
@@ -112,9 +193,16 @@ if (filterButtons.length > 0) {
 
 const artPage = document.querySelector('.page-3d-art, .page-2d-art');
 const artFilterButtons = artPage ? artPage.querySelectorAll('[data-art-filter]') : [];
-const artProjectCards = artPage ? artPage.querySelectorAll('.project-card[data-subcategory]') : [];
+const artProjectCards = artPage ? artPage.querySelectorAll('.project-card[data-subcategories]') : [];
 const artEmptyState = artPage ? artPage.querySelector('.art-empty-state') : null;
 let activeArtFilter = null;
+
+const availableArtSubcategories = new Set(
+    [...artProjectCards].flatMap((card) => JSON.parse(card.dataset.subcategories))
+);
+artFilterButtons.forEach((button) => {
+    button.hidden = !availableArtSubcategories.has(button.dataset.artFilter.toLowerCase());
+});
 
 const updateArtFilter = () => {
     artFilterButtons.forEach((button) => {
@@ -125,7 +213,8 @@ const updateArtFilter = () => {
 
     let visibleProjects = 0;
     artProjectCards.forEach((card) => {
-        const isVisible = !activeArtFilter || card.dataset.subcategory === activeArtFilter;
+        const subcategories = JSON.parse(card.dataset.subcategories);
+        const isVisible = !activeArtFilter || subcategories.includes(activeArtFilter);
         card.hidden = !isVisible;
         if (isVisible) {
             visibleProjects += 1;
@@ -154,8 +243,10 @@ artFilterButtons.forEach((button) => {
 
 if (artFilterButtons.length > 0) {
     const requestedSubcategory = new URLSearchParams(window.location.search).get('subcategory');
-    if ([...artFilterButtons].some((button) => button.dataset.artFilter === requestedSubcategory)) {
-        activeArtFilter = requestedSubcategory;
+    if ([...artFilterButtons].some((button) =>
+        !button.hidden && button.dataset.artFilter.toLowerCase() === requestedSubcategory?.toLowerCase()
+    )) {
+        activeArtFilter = requestedSubcategory.toLowerCase();
     }
     updateArtFilter();
 }
@@ -163,9 +254,9 @@ if (artFilterButtons.length > 0) {
 const projectTitle = document.getElementById('project-title');
 const projectDate = document.querySelector('.project-date');
 const projectDescription = document.querySelector('.project-description');
-const projectGallery = document.getElementById('project-gallery');
+const projectGalleries = document.getElementById('project-galleries');
 
-if (projectTitle && projectDate && projectDescription && projectGallery) {
+if (projectTitle && projectDate && projectDescription && projectGalleries) {
     const projectId = new URLSearchParams(window.location.search).get('project') || 'cafe';
     const project = projects.find((entry) => entry.id === projectId);
     const projectDetail = document.querySelector('.project-detail');
@@ -175,8 +266,6 @@ if (projectTitle && projectDate && projectDescription && projectGallery) {
     const heroImage = document.getElementById('project-hero-image');
     const overview = document.getElementById('project-overview');
     const attributes = document.getElementById('project-attributes');
-    const production = document.querySelector('.project-production');
-    const galleryTitle = document.querySelector('[data-project-field="galleryTitle"]');
 
     if (project) {
         projectTitle.textContent = project.title;
@@ -220,22 +309,11 @@ if (projectTitle && projectDate && projectDescription && projectGallery) {
         overview.hidden = !project.description;
         projectDescription.hidden = !project.description;
 
-        const productionTitle = project.galleryTitle || '';
-        galleryTitle.textContent = productionTitle;
-        galleryTitle.hidden = !productionTitle;
-        const images = Array.isArray(project.images) ? project.images : [];
-        production.hidden = images.length === 0;
+        renderProjectSections(project, projectGalleries);
 
-        images.forEach((mediaSrc, index) => {
-            const media = createProjectMedia(
-                mediaSrc,
-                'project-image',
-                `${project.title} ${mediaSrc.match(/\.(mp4|webm)(?:[?#].*)?$/i) ? 'video' : 'image'} ${index + 1}`
-            );
-            projectGallery.append(media);
-        });
-
-        const fallbackPage = project.category === '2d-art' ? '2d-art.html' : '3d-art.html';
+        const fallbackPage = normalizeProjectValues(project.category).includes('2d-art')
+            ? '2d-art.html'
+            : '3d-art.html';
         backLink.href = fallbackPage;
         const savedReturnUrl = sessionStorage.getItem(`portfolio:return:${project.id}`);
         if (savedReturnUrl) {
@@ -261,7 +339,7 @@ if (projectTitle && projectDate && projectDescription && projectGallery) {
         heroImage.hidden = true;
         attributes.hidden = true;
         overview.hidden = true;
-        production.hidden = true;
+        projectGalleries.hidden = true;
         backLink.href = 'index.html';
         document.title = 'Project not found | Portfolio';
     }
