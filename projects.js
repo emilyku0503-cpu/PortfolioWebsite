@@ -5,7 +5,7 @@
 window.portfolioProjects = [
     {
         id: 'The Odyssey : Return to Ithaca',
-        title: 'The Odysse : Return to Ithaca',
+        title: 'The Odyssey : Return to Ithaca',
         subtitle: 'Capstone Project',
         date: '2026.12',
         category: ['2d-art', '3d-art'],
@@ -107,7 +107,7 @@ window.portfolioProjects = [
         galleryTitle: 'Production',
         sections: [
             {
-                title: '01. Final Renders',
+                title: 'Final Renders',
                 description: 'Designed and modeled a stylized isometric café featuring warm lighting, natural materials, custom furniture, and detailed decorative props.',
                 images: [
                     {
@@ -166,7 +166,7 @@ window.portfolioProjects = [
                 images: [
                     {
                         src: 'assets/images/par1.png',
-                        caption: 'Particle-Based Foilage Distribution'
+                        caption: 'Particle-Based Foliage Distribution'
                     },
                     {
                         src: 'assets/images/par2.png',
@@ -261,7 +261,7 @@ window.portfolioProjects = [
         thumbnail: 'assets/images/mrj1.png',
         heroImage: 'assets/images/mrj2.jpg',
         role: '2D Animator',
-        projectType: 'personal project',
+        projectType: 'Personal project',
         software: ['Procreate', 'Procreate Dreams'],
         skills: ['2D illustration', '2D animation'],
         galleryTitle: 'Artwork',
