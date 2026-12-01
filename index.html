@@ -8,7 +8,7 @@
     <meta name="description" content="Portfolio website for Yeonji Ku, a 3D artist." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
 </head>
@@ -18,9 +18,9 @@
         <header class="site-header">
             <a class="site-logo" href="index.html">Yeonji Ku</a>
             <nav class="site-nav" aria-label="Main navigation">
-                <a href="about.html">About</a>
                 <a href="3d-art.html">3D Art</a>
                 <a href="2d-art.html">2D Art</a>
+                <a href="about.html">About</a>
                 <a href="index.html#contact">Contact</a>
             </nav>
         </header>
@@ -28,9 +28,15 @@
         <main class="home-main">
         <section class="hero-section" id="about" aria-labelledby="hero-title">
             <div class="hero-content">
-                <h1 id="hero-title" class="hero-title">Hi, I’m Yeonji Ku.</h1>
-                <div class="hero-bio">
-                    <p>3D Artist specializing in stylized environments and game-ready assets.</p>
+                <h1 id="hero-title" class="hero-title">
+                    <span>Yeonji</span>
+                    <span>Ku</span>
+                </h1>
+                <div class="hero-divider" aria-hidden="true"></div>
+                <div class="hero-specialization">
+                    <p class="hero-eyebrow">Specialized in</p>
+                    <p class="hero-specialty">3D Environment Art</p>
+                    <p class="hero-specialty">3D Modeling</p>
                 </div>
                 <div class="hero-actions">
                     <a class="button button-primary" href="#portfolio">View My Work</a>
@@ -46,8 +52,8 @@
 
             <div class="portfolio-filters" role="group" aria-label="Filter projects by category">
                 <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
-                <button class="filter-button" type="button" data-filter="3d-art" aria-pressed="false">3D Art</button>
-                <button class="filter-button" type="button" data-filter="2d-art" aria-pressed="false">2D Art</button>
+                <a class="filter-button" href="3d-art.html">3D Art</a>
+                <a class="filter-button" href="2d-art.html">2D Art</a>
             </div>
 
             <div class="project-grid" data-project-grid="all"></div>

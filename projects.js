@@ -5,21 +5,22 @@
 window.portfolioProjects = [
     {
         id: 'The Odyssey : Return to Ithaca',
-        title: 'The Odyssey : Return to Ithaca',
+        title: 'The Odysse : Return to Ithaca',
         subtitle: 'Capstone Project',
-        date: '2025.12',
+        date: '2026.12',
         category: ['2d-art', '3d-art'],
         subcategory: ['environment', 'modeling', 'illustration'],
-        description: 'The Odyssey: Return to Ithaca is a third-person 3D platformer inspired by Greek mythology, following Odysseus on his journey home. Developed as a team-based capstone project, the game features stylized low-poly environments, platforming challenges, and narrative-driven exploration. My contributions include environment design, 3D modeling, texturing, character rigging, 2D illustration, UI/UX design, and real-time implementation in Unity. Throughout the project, I focused on creating a cohesive visual identity while ensuring that artistic elements support gameplay mechanics and player progression.',
+        description: `The Odyssey: Return to Ithaca is a third-person 3D platformer inspired by Greek mythology, following Odysseus on his journey home. Developed as a team-based capstone project, the game features stylized low-poly environments, platforming challenges, and narrative-driven exploration. My contributions include environment design, 3D modeling, texturing, character rigging, 2D illustration, UI/UX design, and real-time implementation in Unity. 
+        Throughout the project, I focused on creating a cohesive visual identity while ensuring that artistic elements support gameplay mechanics and player progression.`,
         thumbnail: 'assets/images/ODT.png',
         heroImage: 'assets/images/ODT.png',
         role: '3D Artist, 2D Artist',
         projectType: 'Team-based Capstone Project',
-        software: ['blender, unity, procreate, figma'],
+        software: ['Blender, Unity, Procreate, Figma'],
         skills: ['3D Modeling', 'Environment Design', 'Texturing', 'Lighting', 'Animation', 'Game Implementation', '2D Illustration', 'UI/UX Design'],
         sections: [
             {
-                title: 'Gameplay Screens',
+                title: 'Environment & Level Design',
                 description: 'Designed the environments for Wrecked Ship and Lotus Island based on each level’s traversal principles.',
                 images: [
                     'assets/images/OD1.png',
@@ -29,7 +30,7 @@ window.portfolioProjects = [
                 ]
             },
             {
-                title: 'Modeling',
+                title: 'Character Modeling & Animation',
                 description: '',
                 images: [
                     {
@@ -55,14 +56,14 @@ window.portfolioProjects = [
                 ]
             },
             {
-                title: '2D Art & Animation',
+                title: 'World Map Illustration & Animation',
                 description: 'Illustrated the world map and brought it to life through animated visual effects.',
                 images: [
                     'assets/images/mapanim.mp4',
                 ]
             },
             {
-                title: '3D Modeling',
+                title: 'Props & Game Assets',
                 description: 'Modeled platform assets, interactive items, and various environmental props, maintaining a consistent low-poly art style throughout the game.',
                 images: [
                     {
@@ -88,19 +89,102 @@ window.portfolioProjects = [
         date: '2025.12',
         category: '3d-art',
         subcategory: 'environment',
-        description: 'A stylized 3D isometric cafe created with a soft, cozy aesthetic.',
+        description: 'A stylized 3D isometric café environment designed to evoke a warm and cozy atmosphere through soft lighting, natural materials, and detailed interior furnishings. This project explores various 3D production techniques, including modeling, procedural texturing, physics simulation, particle systems, and rendering in Blender.',
         thumbnail: 'assets/images/cafe.png',
         heroImage: '',
-        role: '3D Artist',
+        role: '3D Environment Artist',
         projectType: 'Stylized Environment',
         software: ['Blender'],
-        skills: ['3D Modeling', 'Texturing', 'Lighting'],
+        skills: [
+            '3D Modeling',
+            'Procedural Texturing',
+            'Shader Nodes',
+            'Rigid Body Simulation',
+            'Particle Systems',
+            'Lighting',
+            'Rendering'
+        ],
         galleryTitle: 'Production',
-        images: [
-            'assets/images/cafe_4.png',
-            'assets/images/cafe_1.png',
-            'assets/images/cafe_2.png',
-            'assets/images/cafe_3.png'
+        sections: [
+            {
+                title: '01. Final Renders',
+                description: 'Designed and modeled a stylized isometric café featuring warm lighting, natural materials, custom furniture, and detailed decorative props.',
+                images: [
+                    {
+                        src: 'assets/images/cafe_4.png',
+                        caption: 'Final Environment Render'
+                    },
+                    {
+                        src: 'assets/images/cafe_3.png',
+                        caption: 'Interior Details'
+                    },
+                    {
+                        src: 'assets/images/cafe_2.png',
+                        caption: 'Alternative Camera Angle'
+                    },
+                    {
+                        src: 'assets/images/cafe_1.png',
+                        caption: 'Lighting & Composition'
+                    },
+                ]
+            },
+            {
+                title: 'Texturing & Material Design',
+                description: 'Created procedural materials using Blender’s shader nodes, incorporating surface patterns, roughness, and bump mapping to achieve detailed and visually cohesive textures.',
+                images: [
+                    {
+                        src: 'assets/images/text1.png',
+                        caption: 'Procedural Leather Material'
+                    },
+                    {
+                        src: 'assets/images/text2.png',
+                        caption: 'Procedural Marble Material'
+                    },
+                    {
+                        src: 'assets/images/text3.png',
+                        caption: 'Procedural Rough Wall Material'
+                    },
+                ]
+            },
+            {
+                title: 'Rigid Body Physics Simulation',
+                description: 'Applied rigid body physics to individual coffee beans to achieve natural falling motion, collisions, and realistic distribution within the sack. The simulation results were baked into animation keyframes.',
+                images: [
+                    {
+                        src: 'assets/images/phy1.png',
+                        caption: 'Rigid Body Simulation & Baked Keyframes'
+                    },
+                    {
+                        src: 'assets/images/phy2.mp4',
+                        caption: '	Coffee Bean Drop Simulation'
+                    },
+                ]
+            },
+            {
+                title: 'Particle Systems',
+                description: 'Utilized Blender’s particle systems to distribute foliage and generate fine fabric fibers, adding organic details without manually modeling each individual element.',
+                images: [
+                    {
+                        src: 'assets/images/par1.png',
+                        caption: 'Particle-Based Foilage Distribution'
+                    },
+                    {
+                        src: 'assets/images/par2.png',
+                        caption: 'Fabric Fibers Using Hair Particles'
+                    },
+                ]
+            },
+            {
+                title: 'Scene Assembly & Rendering',
+                description: 'Modeled individual assets in separate Blender files and assembled them into the final environment using the Append workflow. Rendered the scene using Cycles, focusing on realistic material interactions, soft shadows, and warm lighting.',
+                images: [
+                    {
+                        src: 'assets/images/render.png',
+                        caption: 'Final Scene Assembly & Render Setup'
+                    },
+
+                ]
+            },
         ]
     },
     {
@@ -173,13 +257,13 @@ window.portfolioProjects = [
         date: '2026.12',
         category: '2d-art',
         subcategory: 'animation',
-        description: 'A concise project description.',
+        description: 'A 2D character animation project exploring expressive character movement, personality, and visual storytelling through character concept art, walk cycles, action sequences, and short-form animation.',
         thumbnail: 'assets/images/mrj1.png',
         heroImage: 'assets/images/mrj2.jpg',
-        role: '2d animator',
+        role: '2D Animator',
         projectType: 'personal project',
-        software: ['procreate', 'procreate dream'],
-        skills: ['2d illustration', '2d animation'],
+        software: ['Procreate', 'Procreate Dreams'],
+        skills: ['2D illustration', '2D animation'],
         galleryTitle: 'Artwork',
         images: [
             {
@@ -210,29 +294,29 @@ window.portfolioProjects = [
         description: 'A series of digital illustrations reimagining Lotte World attractions through vibrant color palettes, grainy textures, and whimsical compositions. The project captures the playful and nostalgic atmosphere of an amusement park through a stylized visual approach.',
         thumbnail: 'assets/images/lt1.png',
         heroImage: 'assets/images/lt1.png',
-        role: '2d Illustrator',
+        role: '2D Illustrator',
         projectType: 'personal project',
-        software: ['procreate'],
-        skills: ['2d illustration'],
+        software: ['Procreate'],
+        skills: ['2D illustration'],
         galleryTitle: 'Production',
-         images: [
-                    {
-                        src: 'assets/images/lt1.png',
-                        caption: 'Commet Express'
-                    },
-                    {
-                        src: 'assets/images/lt2.png',
-                        caption: 'Sweet Dream'
-                    },
-                     {
-                        src: 'assets/images/lt3.png',
-                        caption: 'Flume Ride'
-                    },
-                                        {
-                        src: 'assets/images/lt4.png',
-                        caption: "Pharaoh's Fury"
-                    },
-                ]
+        images: [
+            {
+                src: 'assets/images/lt1.png',
+                caption: 'Commet Express'
+            },
+            {
+                src: 'assets/images/lt2.png',
+                caption: 'Sweet Dream'
+            },
+            {
+                src: 'assets/images/lt3.png',
+                caption: 'Flume Ride'
+            },
+            {
+                src: 'assets/images/lt4.png',
+                caption: "Pharaoh's Fury"
+            },
+        ]
     }
 
 

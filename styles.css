@@ -98,34 +98,79 @@ img {
 .page-home .hero-section {
   display: flex;
   align-items: center;
-  min-height: min(700px, calc(100vh - 88px));
+  min-height: min(760px, calc(100vh - 88px));
   padding: 100px var(--home-gutter);
 }
 
-.hero-content {
-  width: min(52%, 640px);
+.page-home .hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: clamp(32px, 5vw, 72px);
+  row-gap: 38px;
+  width: min(100%, 1120px);
+  margin: 0 auto;
 }
 
-.hero-title {
+.page-home .hero-title {
+  grid-column: 1;
+  grid-row: 1;
   margin: 0;
-  font-size: clamp(3rem, 5vw, 4.75rem);
-  line-height: 1.12;
-  letter-spacing: -0.065em;
-  font-weight: 600;
-  color: var(--text);
+  color: #000;
+  font-size: clamp(5rem, 8.35vw, 7.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-align: right;
 }
 
-.hero-bio {
-  max-width: 480px;
-  margin-top: 24px;
-  color: var(--muted);
+.page-home .hero-title span {
+  display: block;
+}
+
+.page-home .hero-divider {
+  grid-column: 2;
+  grid-row: 1;
+  width: 1px;
+  height: clamp(210px, 20vw, 260px);
+  background: #e2e2e2;
+}
+
+.page-home .hero-specialization {
+  grid-column: 3;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.page-home .hero-eyebrow {
+  margin: 0 0 20px;
   font-size: clamp(1rem, 1.3vw, 1.15rem);
-  line-height: 1.6;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
-.hero-bio p {
+.page-home .hero-specialty {
   margin: 0;
+  font-size: clamp(2rem, 3.05vw, 2.75rem);
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.page-home .hero-specialty + .hero-specialty {
+  margin-top: 8px;
+}
+
+.page-home .hero-actions {
+  grid-column: 3;
+  grid-row: 2;
+  margin-top: 0;
+}
+
+.page-home .hero-bio {
+  display: none;
 }
 
 .hero-actions {
@@ -334,6 +379,9 @@ img {
 }
 
 .filter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 38px;
   padding: 0 18px;
   border: 1px solid transparent;
@@ -342,6 +390,7 @@ img {
   color: #565656;
   font: inherit;
   font-size: 0.9rem;
+  text-decoration: none;
   cursor: pointer;
   transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
@@ -727,8 +776,39 @@ img {
     padding-bottom: 80px;
   }
 
-  .hero-content {
-    width: min(74%, 600px);
+  .page-home .hero-content {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1px auto auto;
+    row-gap: 28px;
+  }
+
+  .page-home .hero-title {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: left;
+    font-size: clamp(4.5rem, 18vw, 6rem);
+  }
+
+  .page-home .hero-divider {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    height: 1px;
+  }
+
+  .page-home .hero-specialization {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .page-home .hero-actions {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .page-home .hero-specialty {
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+    white-space: normal;
   }
 
   .page-about .about-section {
@@ -796,8 +876,39 @@ img {
     padding-bottom: 72px;
   }
 
-  .hero-content {
+  .page-home .hero-content {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1px auto auto;
+    row-gap: 28px;
+  }
+
+  .page-home .hero-title {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: left;
+    font-size: clamp(4.5rem, 18vw, 6rem);
+  }
+
+  .page-home .hero-divider {
+    grid-column: 1;
+    grid-row: 2;
     width: 100%;
+    height: 1px;
+  }
+
+  .page-home .hero-specialization {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .page-home .hero-actions {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .page-home .hero-specialty {
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+    white-space: normal;
   }
 
   .page-about .about-section {
@@ -852,14 +963,6 @@ img {
 
   .about-biography {
     margin-top: 24px;
-  }
-
-  .hero-title {
-    font-size: clamp(2.6rem, 10vw, 3.2rem);
-  }
-
-  .hero-bio {
-    margin-top: 20px;
   }
 
   .page-home .portfolio-section {

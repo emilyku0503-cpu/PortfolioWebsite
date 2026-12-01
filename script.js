@@ -186,9 +186,7 @@ filterButtons.forEach((button) => {
 });
 
 if (filterButtons.length > 0) {
-    const requestedFilter = new URLSearchParams(window.location.search).get('filter');
-    const availableFilters = ['all', '3d-art', '2d-art'];
-    setProjectFilter(availableFilters.includes(requestedFilter) ? requestedFilter : 'all');
+    setProjectFilter('all');
 }
 
 const artPage = document.querySelector('.page-3d-art, .page-2d-art');
