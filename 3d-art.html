@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Art | Yeonji Ku</title>
+    <meta name="description" content="3D art projects by Yeonji Ku." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <div class="page page-3d-art">
+        <header class="site-header">
+            <a class="site-logo" href="index.html">Yeonji Ku</a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="about.html">About</a>
+                <a class="is-current" href="3d-art.html" aria-current="page">3D Art</a>
+                <a href="2d-art.html">2D Art</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+        </header>
+
+        <main class="art-main">
+            <section class="art-section" aria-labelledby="art-title">
+                <header class="art-header">
+                    <h1 id="art-title" class="art-title">3D Art</h1>
+                    <div class="art-filters" role="group" aria-label="Filter 3D art by category">
+                        <button class="art-filter-button" type="button" data-art-filter="environment"
+                            aria-pressed="false">Environment</button>
+                        <button class="art-filter-button" type="button" data-art-filter="modeling"
+                            aria-pressed="false">Modeling</button>
+                        <button class="art-filter-button" type="button" data-art-filter="etc"
+                            aria-pressed="false">etc</button>
+                    </div>
+                </header>
+
+                <div class="art-project-grid" data-project-grid="3d-art"></div>
+                <p class="art-empty-state" role="status" hidden>No projects in this category yet.</p>
+            </section>
+        </main>
+    </div>
+
+    <script src="projects.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

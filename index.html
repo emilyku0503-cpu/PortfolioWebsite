@@ -14,118 +14,81 @@
 </head>
 
 <body>
-    <main class="page page-home">
-        <header class="hero-section" aria-labelledby="hero-title">
-            <div class="hero-content">
-                <h1 id="hero-title" class="hero-title">Hi, I’m Yeonji Ku<br />a 3D Artist.</h1>
-                <div class="hero-bio">
-                    <p>
-                        Yeonji Ku is a 3D artist based in Seoul, South Korea, specializing in stylized environments,
-                        character modeling, and game-ready assets.
-                    </p>
-                    <p>
-                        In 2022, she began her studies in Graphic Design at Northern Virginia Community College,
-                        pursuing an associate degree. In 2024, she transferred to the Computer Game Design program at
-                        George Mason University Korea, drawn to the intersection of art and technology. She is currently
-                        pursuing a Bachelor of Fine Arts in Computer Game Design at George Mason University, with an
-                        expected graduation in December 2026.
-                    </p>
-                    <p>
-                        With a background in graphic design and interactive media, she combines artistic creativity with
-                        technical expertise in 3D modeling, sculpting, retopology, UV mapping, and real-time asset
-                        integration. Driven by her passion for creating meaningful experiences through art, she aims to
-                        bring creative ideas to life and enrich the way people interact with digital worlds.
-                    </p>
-                
-                </div>
-                <a class="hero-resume-button" href="assets/resume/Yeonji Ku_Resume.pdf" target="_blank"
-                    rel="noopener noreferrer">Resume</a>
-            </div>
-
-            <div class="hero-visual">
-                <img class="hero-image" src="assets/images/hero.png" alt="3D artwork" />
-            </div>
+    <div class="page page-home">
+        <header class="site-header">
+            <a class="site-logo" href="index.html">Yeonji Ku</a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="about.html">About</a>
+                <a href="3d-art.html">3D Art</a>
+                <a href="2d-art.html">2D Art</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
         </header>
 
-        <section class="portfolio-section" aria-labelledby="portfolio-title">
-            <header class="section-header">
-                <h2 id="portfolio-title" class="section-title">Portfolio</h2>
-            </header>
-
-            <div class="project-grid">
-                <article class="project-card">
-                    <a href="project.html?project=cafe" class="card-content">
-
-                        <img class="card-image" data-project-image="cafe" alt="" />
-
-                        <span class="card-dim"></span>
-
-                        <span class="card-title" data-project-title="cafe">
-                        </span>
-
-                    </a>
-                </article>
-
-                <article class="project-card">
-                    <a href="project.html?project=scillica" class="card-content">
-
-                        <img class="card-image" data-project-image="scillica" alt="" />
-
-                        <span class="card-dim"></span>
-
-                        <span class="card-title" data-project-title="scillica">
-                        </span>
-
-                    </a>
-                </article>
-
-                <article class="project-card">
-                    <a href="project.html?project=inova" class="card-content">
-
-                        <img class="card-image" data-project-image="inova" alt="" />
-
-                        <span class="card-dim"></span>
-
-                        <span class="card-title" data-project-title="inova">
-                        </span>
-
-                    </a>
-                </article>
-
-                <article class="project-card">
-                    <a href="project.html?project=self-portrait" class="card-content">
-
-                        <img class="card-image" data-project-image="self-portrait" alt="" />
-
-                        <span class="card-dim"></span>
-
-                        <span class="card-title" data-project-title="self-portrait">
-                        </span>
-
-                    </a>
-                </article>
+        <main class="home-main">
+        <section class="hero-section" id="about" aria-labelledby="hero-title">
+            <div class="hero-content">
+                <h1 id="hero-title" class="hero-title">Hi, I’m Yeonji Ku.</h1>
+                <div class="hero-bio">
+                    <p>3D Artist specializing in stylized environments and game-ready assets.</p>
+                </div>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#portfolio">View My Work</a>
+                    <a class="button button-secondary" href="assets/resume/Yeonji Ku_Resume.pdf" target="_blank"
+                        rel="noopener noreferrer">Resume</a>
+                </div>
             </div>
         </section>
+        <section class="portfolio-section" id="portfolio" aria-labelledby="portfolio-title">
+            <header class="section-header">
+                <h2 id="portfolio-title" class="section-title">View My Work</h2>
+            </header>
 
-        <footer class="site-footer" aria-labelledby="footer-title">
-            <div class="footer-header">
-                <h2 id="footer-title" class="footer-title">Let’s Connect.</h2>
-                <a href="assets/resume/Yeonji Ku_Resume.pdf" target="_blank" rel="noopener noreferrer"
-                    class="footer-link">Download Resume</a>
+            <div class="portfolio-filters" role="group" aria-label="Filter projects by category">
+                <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter-button" type="button" data-filter="3d-art" aria-pressed="false">3D Art</button>
+                <button class="filter-button" type="button" data-filter="2d-art" aria-pressed="false">2D Art</button>
             </div>
 
-            <div class="social-links" aria-label="Social links">
-                <a class="social-link" href="mailto:emilyku0503@gmail.com" aria-label="Email">
-                    <img class="social-icon" src="assets/images/mail.png" alt="" />
-                </a>
+            <div class="project-grid" data-project-grid="all"></div>
+        </section>
+        </main>
 
-                <a class="social-link" href="https://www.linkedin.com/in/yeonji-ku-b78782308" aria-label="LinkedIn">
-                    <img class="social-icon" src="assets/images/linkedin.png" alt="" />
+        <footer class="site-footer" id="contact" aria-labelledby="footer-title">
+            <div class="contact-content">
+                <h2 id="footer-title" class="footer-title">Let’s Connect.</h2>
+                <p class="contact-description">
+                    I'm open to opportunities in 3D art, environment design, and game development.
+                </p>
+                <dl class="contact-details">
+                    <div>
+                        <dt>Email</dt>
+                        <dd><a href="mailto:emilyku0503@gmail.com">emilyku0503@gmail.com</a></dd>
+                    </div>
+                    <div>
+                        <dt>LinkedIn</dt>
+                        <dd>
+                            <a href="https://www.linkedin.com/in/yeonji-ku-b78782308" target="_blank"
+                                rel="noopener noreferrer">www.linkedin.com/in/yeonji-ku-b78782308</a>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Location</dt>
+                        <dd>Seoul, South Korea</dd>
+                    </div>
+                </dl>
+                <a href="assets/resume/Yeonji Ku_Resume.pdf" download class="download-resume">
+                    <span>Download Resume</span>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v4h14v-4" stroke="currentColor"
+                            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
                 </a>
             </div>
         </footer>
-    </main>
+    </div>
 
+    <script src="projects.js"></script>
     <script src="script.js"></script>
 </body>
 

@@ -16,27 +16,56 @@
 <body>
     <main class="page project-page">
         <article class="project-detail" aria-labelledby="project-title">
-            <a class="back-link" href="index.html" aria-label="Go back to portfolio home">&#8249;</a>
+            <a class="back-link" href="3d-art.html" aria-label="Back to projects">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                    <path d="M19 12H5m0 0 7 7m-7-7 7-7" stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </a>
 
             <header class="project-info">
-                <h1 id="project-title" class="project-title">3D Isometric Cafe</h1>
-                <p class="project-date">2026.10.10</p>
-                <p class="project-description">
-                    Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
-                    industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the
-                    librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to
-                    make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the
-                    leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to
-                    these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft
-                    Word including versions of Lorem Ipsum.
+                <h1 id="project-title" class="project-title"></h1>
+                <p class="project-subtitle-date">
+                    <span class="project-subtitle" data-project-field="subtitle"></span>
+                    <span class="project-meta-separator" aria-hidden="true">·</span>
+                    <time class="project-date" data-project-field="date"></time>
                 </p>
             </header>
 
-            <section class="project-gallery" id="project-gallery" aria-label="Project gallery">
+            <img class="project-hero-image" id="project-hero-image" alt="" />
+
+            <section class="project-attributes" id="project-attributes" aria-label="Project information">
+                <div class="project-attribute" data-project-attribute="role">
+                    <h2>Role</h2>
+                    <div data-project-field="role"></div>
+                </div>
+                <div class="project-attribute" data-project-attribute="projectType">
+                    <h2>Project Type</h2>
+                    <div data-project-field="projectType"></div>
+                </div>
+                <div class="project-attribute" data-project-attribute="software">
+                    <h2>Software</h2>
+                    <div data-project-field="software"></div>
+                </div>
+                <div class="project-attribute" data-project-attribute="skills">
+                    <h2>Skills</h2>
+                    <div data-project-field="skills"></div>
+                </div>
+            </section>
+
+            <section class="project-overview" id="project-overview" aria-labelledby="project-overview-title">
+                <h2 id="project-overview-title">Overview</h2>
+                <p class="project-description" data-project-field="description"></p>
+            </section>
+
+            <section class="project-production" aria-labelledby="project-gallery-title">
+                <h2 id="project-gallery-title" data-project-field="galleryTitle" hidden></h2>
+                <div class="project-gallery" id="project-gallery" aria-label="Project gallery"></div>
             </section>
         </article>
     </main>
 
+    <script src="projects.js"></script>
     <script src="script.js"></script>
 </body>
 
